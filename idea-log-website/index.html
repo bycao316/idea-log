@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>想法记录</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">IDEA LOG</p>
+          <h1>想法记录</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="toggleFilters" type="button" aria-label="筛选想法" aria-expanded="false">
+            <span aria-hidden="true">≡</span>
+          </button>
+          <button class="category-button" data-category="idea" type="button" aria-label="新增想法">
+            <span aria-hidden="true">?</span>
+          </button>
+          <button class="category-button" data-category="diary" type="button" aria-label="新增日记">
+            <span aria-hidden="true">☀</span>
+          </button>
+          <button class="category-button" data-category="poem" type="button" aria-label="新增诗集">
+            <span aria-hidden="true">☾</span>
+          </button>
+          <button class="add-button" data-category="other" id="addEntry" type="button" aria-label="新增其他">
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="filter-panel" id="filterPanel" hidden>
+        <label>
+          <span>月份</span>
+          <select id="monthFilter">
+            <option value="all">全部月份</option>
+          </select>
+        </label>
+        <label>
+          <span>分类</span>
+          <select id="categoryFilter">
+            <option value="all">全部分类</option>
+            <option value="diary">日记</option>
+            <option value="idea">想法</option>
+            <option value="poem">诗集</option>
+            <option value="other">其他</option>
+          </select>
+        </label>
+        <label>
+          <span>字数</span>
+          <select id="wordFilter">
+            <option value="all">全部字数</option>
+            <option value="0-50">0 - 50 字</option>
+            <option value="51-200">51 - 200 字</option>
+            <option value="201-500">201 - 500 字</option>
+            <option value="501-999999">500 字以上</option>
+          </select>
+        </label>
+        <button class="clear-filter" id="clearFilters" type="button">清除筛选</button>
+      </section>
+
+      <section class="entry-list" id="entryList" aria-live="polite"></section>
+
+      <template id="entryTemplate">
+        <article class="entry">
+          <div class="entry-meta">
+            <div class="entry-info">
+              <time></time>
+              <span class="category-tag">其他</span>
+            </div>
+            <div class="entry-tools">
+              <span class="word-count">0 字</span>
+              <button class="delete-button" type="button" aria-label="删除这条想法">删除</button>
+            </div>
+          </div>
+          <textarea placeholder="写下这一刻的想法..."></textarea>
+        </article>
+      </template>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
